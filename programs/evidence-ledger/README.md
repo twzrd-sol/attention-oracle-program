@@ -17,8 +17,8 @@ Program id: `BzBAYJxUtJp6mUkJPjEYjd8vdb2FUGnAfB5X9LqrQ72W` (keypair in `target/d
 | `RootEntry` | `["root", ledger, seq_le]` | 152 | one per anchored head; never rewritten (a correction is a later seq) |
 
 Schemes: `1` = sorted-pair keccak batch root, `2` = RFC 9162 keccak log.
-The off-chain merkle helpers and RFC 9162 log live in the sibling `wzrd-final`
-tree (ingestion), not in this repo. Layouts and discriminators
+The off-chain merkle helpers and RFC 9162 log live in TWZRD's off-chain service
+(ingestion), not in this repo. Layouts and discriminators
 (`sha256("account:<Name>")[..8]`) are in `src/state.rs`.
 
 ## Instructions (`sha256("global:<name>")[..8]` discriminators)
@@ -51,7 +51,7 @@ full/none reputation-block vectors, and the three decision-outcome attestation v
 
 ## Off-chain half
 
-Ingestion and publishing stay in the sibling `wzrd-final` tree: the HTTP signed
+Ingestion and publishing stay in TWZRD's off-chain service: the HTTP signed
 tree head, the Anchor publisher that builds `[ed25519, anchor_head]` transactions,
 and the hourly anchor timer. This repo holds the on-chain program only. See
 `LEDGER.md` for the boundary. Mainnet is already deployed; a further upgrade is an operator decision.
@@ -73,10 +73,9 @@ Independently re-read through the public devnet RPC: the transaction invoked `Ed
 
 ## Running the Commit level
 
-The anchor CLI and systemd timer live in `wzrd-final`, not here. From that tree,
-`python -m twzrd_agent_intel.anchor_log_head` reads the current signed tree head,
-reads the on-chain ledger, anchors only when `tree_size` grew, and records the
-`log_anchors` row. The hourly Battleship unit is optional and operator-owned.
+The anchor CLI and its timer live in TWZRD's off-chain service, not here. A run reads
+the current signed tree head, reads the on-chain ledger, anchors only when `tree_size`
+grew, and records the `log_anchors` row. The hourly timer is optional and operator-owned.
 
 Cost on mainnet at rent-exempt minimums: 0.001773 SOL per anchored head (permanent, 152-byte account),
 0.001621 SOL once per ledger, 0.288 SOL once for the program. Because a run is idempotent, spend tracks
