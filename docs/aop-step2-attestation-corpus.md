@@ -6,7 +6,7 @@ deploy. Not a pin refresh.
 **Seam**: `docs/trust-rail-aop-seam.md`. Evidence hierarchy unchanged
 (`rebuild` > `artifact_hash` > `unreproduced`). `settlement_tx` stays
 `program: none` / `verification: ledger` (decision 1) and is **not** this upgrade.
-**Adapter step 1**: wzrd-final #2831, live as of 2026-09-18. Re-verify
+**Adapter step 1**: landed in the private monorepo, live as of 2026-09-18. Re-verify
 `GET https://intel.twzrd.xyz/health` before citing a SHA.
 
 This document freezes account layouts, instruction surfaces, PDA seeds, and the
@@ -32,7 +32,7 @@ Not in this upgrade:
 - On-chain claim / redeem / CCM movement / vault
 - `register_verified_moment` overload (decision 4)
 - Markets v2 leaf (parent §4 item 5)
-- Adapter consume of `gate_transcript` / `receipt_root` (wzrd-final follow-on)
+- Adapter consume of `gate_transcript` / `receipt_root` (private-monorepo follow-on)
 - Mainnet send, `CONFIRM_BROADCAST`, Doppler, pin rewrite
 
 ## 2. Authority model (the load-bearing choice)
@@ -289,13 +289,13 @@ Do not ship H-01 alone. Do not advertise listen as live: config PDAs remain
 absent until Config.admin rotation + bootstrap, which this design does not
 do.
 
-After a verifiable build, **one** wzrd-final change must: rotate
+After a verifiable build, **one** private-monorepo change must: rotate
 `HASH_RAILS_ARTIFACT`, add the new hash to `RAILS_H01_HASHES`, and only then
 is `h01_publish_paused_claims_live` allowed to flip. That change is **not**
 this repo and **not** this PR. Pin refresh is seam §5.1.
 
 If `solana-verify build` matches source, rails evidence_level may move from
-`artifact_hash` to `rebuild`. That is a seam pin edit in wzrd-final, same
+`artifact_hash` to `rebuild`. That is a seam pin edit in the private monorepo, same
 change as the hash rotation. Do not claim `rebuild` from this design doc.
 
 ## 7. Errors
@@ -342,7 +342,7 @@ Deploy PR (later, operator go at action time):
 - upgrade signed by `8di6hHF8…`
 - init signed by `Ak5SQwHpuQA…`
 - verification record append
-- then the wzrd-final pin refresh
+- then the private-monorepo pin refresh
 
 ## 9. Facts to re-verify before implementing
 
@@ -353,7 +353,7 @@ Deploy PR (later, operator go at action time):
 | Upgrade authority `8di6hHF8…` | parent §7 | ProgramData |
 | `Config.admin` = `2pHjZL…`, 0 lamports | parent §7 | config PDA `7pwUU1hv…` |
 | Listen config PDAs absent | parent §7 | RPC |
-| wzrd-final step 1 (`settlement_tx`) on main | 2026-09-18 #2831 | origin/main |
+| Private-monorepo step 1 (`settlement_tx`) on main | 2026-09-18 | origin/main |
 
 If `/health.receipt_signing.trusted_pubkey` has moved when implementation
 starts, **stop** and update `LIVE_V6_ISSUER` in this doc first. Shipping the

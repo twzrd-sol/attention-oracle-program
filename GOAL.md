@@ -6,7 +6,7 @@
 **Repositioning (2026-09-05, decided 2026-09-06)**: `docs/aop-trust-rail-repositioning.md` —
 move AOP's role from streaming attention (listen payouts, attention-metric markets — inert on
 mainnet) to backing the trust gate, buyer corpus, and facilitator rail. Step 1 (adapter-side
-`settlement_tx`) landed in wzrd-final #2831. Step 2 design:
+`settlement_tx`) landed in the private monorepo on 2026-09-18. Step 2 design:
 `docs/aop-step2-attestation-corpus.md`. Item 6 below is the surface those fact types change.
 
 
@@ -35,8 +35,8 @@ An agent (or trust gate) can:
 | On-chain (AOP) | `wzrd-rails` `BdSv…` | Staking / listen payout rails, merkle claim paths, caps |
 | On-chain (AOP) | `wzrd-markets` `7YZZ…` | Attention-linked prediction markets, resolution, CPMM |
 | On-chain (AOP) | AO v2 `GnGz…` | Immutable legacy; reference only for provenance |
-| Off-chain (wzrd-final) | Trust rail | `preflight`, `/v1/intel/trust/{pubkey}`, `/v1/receipts/verify` |
-| Off-chain (wzrd-final) | `attention_payout_bridge` / listen payout | Builds `PayoutAllocationLeafV1` roots for rails publish |
+| Off-chain (private monorepo) | Trust rail | `preflight`, `/v1/intel/trust/{pubkey}`, `/v1/receipts/verify` |
+| Off-chain (private monorepo) | `attention_payout_bridge` / listen payout | Builds `PayoutAllocationLeafV1` roots for rails publish |
 
 ## Security gate (this session)
 
@@ -60,7 +60,7 @@ An agent (or trust gate) can:
 3. H-01 claim liveness + 2-step payout admin — #129 **source-complete; mainnet deploy pending** (live pin `3128b644…` is pre–H-01 — see `docs/playbooks/wzrd-rails-h01-deploy-runbook.md`)  
 4. **Integration seam** — `docs/trust-rail-aop-seam.md` + checklist (PR3): trust-rail decision → AOP fact with locked evidence levels  
 5. Open gaps (upgrade key, fee gross/net, markets finality residuals) listed as product constraints, not silent assumptions  
-6. Follow-on: wzrd-final adapter implements `BindDecision` against the seam contract  
+6. Follow-on: the private-monorepo adapter implements `BindDecision` against the seam contract  
 
 ### Evidence hierarchy (locked for PR3+)
 

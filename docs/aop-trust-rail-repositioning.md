@@ -6,7 +6,7 @@ Nothing here is deployed. Admin rotation and any on-chain send still need explic
 **Does not change**: the evidence-level hierarchy, the H-01 deployment gate, the Config-admin
 split note, or any on-chain state.
 
-**Step 1 landed** (wzrd-final #2831, 2026-09-18): adapter-side `settlement_tx`. Re-verify live
+**Step 1 landed** (private monorepo, 2026-09-18): adapter-side `settlement_tx`. Re-verify live
 `GET https://intel.twzrd.xyz/health` before citing a SHA.
 **Step 2 design**: `docs/aop-step2-attestation-corpus.md`. Design only; no IXs, no deploy.
 
@@ -70,7 +70,7 @@ Ordered so each step is independently shippable and the biggest hole closes firs
 
 0. **Docs (this PR).** This proposal; seam §3.1 and §6 pointers; GOAL.md pointer; §5
    decisions recorded. No on-chain change, no consumer change.
-1. **Ledger-verified settlement, adapter-side (next implementation).** Implement `settlement_tx` in the wzrd-final
+1. **Ledger-verified settlement, adapter-side (next implementation).** Implement `settlement_tx` in the private-monorepo
    adapter and populate `readiness_card.proof` / `offline_receipt_verification` with the result.
    Closes "nothing reads Solana state" with zero AOP work and zero AOP risk. Also gives
    `delivery-capture.js` the server-side settlement check it documents as pending.
@@ -129,8 +129,8 @@ Nothing in this section is a deploy, a `CONFIRM_BROADCAST`, or an H-01 ship.
    `Config.admin`-gated, so a "cheap demo" *is* the admin rotation. Overloading
    commemorative fields (`asset_id`, `og_gng_program`) is not a gate transcript.
    Skip. Next implementation is sequencing step 1 (adapter-side `settlement_tx`
-   in wzrd-final), not this IX and not a rotation.
-   **2026-09-18:** step 1 landed (wzrd-final #2831). Next code is the step-2 IXs
+   in the private monorepo), not this IX and not a rotation.
+   **2026-09-18:** step 1 landed (private monorepo). Next code is the step-2 IXs
    against the design doc, still no rotation and still no `register_verified_moment`.
 
 ## 6. What this retires, keeps, and explicitly does not claim
