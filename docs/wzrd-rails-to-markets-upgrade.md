@@ -32,18 +32,17 @@ Both locks have expired as of 2026-06-23.
 
 - [ ] **Optional**: Drain agent-058 position (449 CCM)
   ```bash
-  # Keypair: /home/twzrd/security/swarm-keys/agent-058.json
-  # Requires read access to that file (root-owned, enter as sudo or via founder terminal)
+  # Use the authorized agent-058 signer. Run from the repository root.
   # See: ops/scripts/smoke-rails-canary.sh for account addresses
-  anchor idl type /home/twzrd/attention-oracle-program/target/idl/wzrd_rails.json
-  # Call unstake with pool_id=0, wallet=agent-058.json
+  anchor idl type target/idl/wzrd_rails.json
+  # Call unstake with pool_id=0, wallet=agent-058
   ```
 - [ ] Ensure upgrade authority wallet has **≥ 5.1 SOL liquid** (5.089 SOL buffer + fees)
   - Buffer wallet is returned after upgrade completes
   - Program data account: `~731,120 bytes → ~5.089 SOL buffer`
 - [ ] Build release binary:
   ```bash
-  cd /home/twzrd/attention-oracle-program
+  # From the repository root
   anchor build --program-name wzrd_markets -- --release
   # Binary: target/deploy/wzrd_markets.so
   ```
