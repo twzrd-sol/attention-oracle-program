@@ -110,9 +110,8 @@ Leaf digest:
 
 Same on-chain shape as the USDC leaf: four fields, one 32-byte digest, inclusion
 against a published root. Fixture and LiteSVM coverage live under
-`programs/evidence-ledger`. The dry-run publisher lives in the private monorepo and is
-not published here.
-It never waits on an external refuse.
+`programs/evidence-ledger`. The dry-run publisher lives in the private monorepo
+and is not published here. It never waits on an external refuse.
 
 ## Reader paid-fetch leaf (`reader.fetch.v1`)
 

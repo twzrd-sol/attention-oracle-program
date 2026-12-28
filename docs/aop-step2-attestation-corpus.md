@@ -353,7 +353,7 @@ Deploy PR (later, operator go at action time):
 | Upgrade authority `8di6hHF8…` | parent §7 | ProgramData |
 | `Config.admin` = `2pHjZL…`, 0 lamports | parent §7 | config PDA `7pwUU1hv…` |
 | Listen config PDAs absent | parent §7 | RPC |
-| Private-monorepo step 1 (`settlement_tx`) on main | 2026-09-18 | origin/main |
+| Private-monorepo step 1 (`settlement_tx`) on main | 2026-09-18 | private monorepo main |
 
 If `/health.receipt_signing.trusted_pubkey` has moved when implementation
 starts, **stop** and update `LIVE_V6_ISSUER` in this doc first. Shipping the

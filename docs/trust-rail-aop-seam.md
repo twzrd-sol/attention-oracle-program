@@ -15,7 +15,7 @@ consumers may *attach* AOP evidence to those decisions.
 > retires the listen-payout bind target (§3.1) in favour of fact types that back
 > the trust gate, buyer corpus, and facilitator rail (`settlement_tx`,
 > `gate_transcript`, `receipt_root`, `merchant_attach`). Step 1 (`settlement_tx`)
-> is adapter-side in the private monorepo (2026-09-18). Step 2 design:
+> landed adapter-side in the private monorepo on 2026-09-18. Step 2 design:
 > `docs/aop-step2-attestation-corpus.md`. §3.1's bootstrap gate still yields
 > `refuse` for every listen fact until Config.admin rotation + init.
 
