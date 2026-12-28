@@ -15,7 +15,7 @@ consumers may *attach* AOP evidence to those decisions.
 > retires the listen-payout bind target (§3.1) in favour of fact types that back
 > the trust gate, buyer corpus, and facilitator rail (`settlement_tx`,
 > `gate_transcript`, `receipt_root`, `merchant_attach`). Step 1 (`settlement_tx`)
-> is adapter-side in wzrd-final #2831. Step 2 design:
+> landed adapter-side in the private monorepo on 2026-09-18. Step 2 design:
 > `docs/aop-step2-attestation-corpus.md`. §3.1's bootstrap gate still yields
 > `refuse` for every listen fact until Config.admin rotation + init.
 
@@ -89,7 +89,7 @@ A high trust score does **not** upgrade `artifact_hash` → `rebuild`. A perfect
 | Field | Value |
 |-------|--------|
 | Program | `BdSv…` · level `artifact_hash` |
-| Off-chain builder | `attention_payout_bridge` / `PayoutAllocationLeafV1` (wzrd-final) |
+| Off-chain builder | `attention_payout_bridge` / `PayoutAllocationLeafV1` (private monorepo) |
 | Publish IX | `publish_listen_payout_root` |
 | Claim IX | `claim_listen_payout` |
 | Domain | Listen-payout merkle domains only (never compensation plain, never markets) |
@@ -245,7 +245,7 @@ Full operational checklist: `docs/agent-trust-integration-checklist.md`.
 - Mainnet program deploys (separate operator go + verification record append).  
 - Squads migration of upgrade authority.  
 - AO source reproduction.  
-- Implementing the adapter inside wzrd-final (follow-on; this repo owns the **contract**).
+- Implementing the adapter inside the private monorepo (follow-on; this repo owns the **contract**).
 
 ---
 
@@ -257,4 +257,4 @@ Full operational checklist: `docs/agent-trust-integration-checklist.md`.
 - [x] BindDecision + strength matrix defined  
 - [x] Cross-link checklist for operators  
 
-Next (wzrd-final / intel): implement adapter against this contract; pin hashes in config; CI golden leaf parity.
+Next (private monorepo / intel): implement adapter against this contract; pin hashes in config; CI golden leaf parity.

@@ -4,7 +4,7 @@ This repo is used by Codex and other coding agents.
 
 For **new agent / evidence work**, follow `LEDGER.md`. Program source is
 `programs/evidence-ledger` (excluded from the workspace). Do not edit the
-wzrd-final copy of that program in parallel. Do not route new work into
+private-monorepo copy of that program in parallel. Do not route new work into
 `programs/wzrd-rails/` or Listen settlement.
 
 `CLAUDE.md` remains the reference for the immutable Attention Oracle binary,

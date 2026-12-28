@@ -1,7 +1,7 @@
 # Agent ledger
 
 This is the continuation of Attention Oracle Program. New Solana work for agents
-lands here. It does not land in `wzrd-final`, and it does not reopen Listen
+lands here. It does not land in the private monorepo, and it does not reopen Listen
 settlement.
 
 `GOAL.md` (2026-08-11) remains the record of the trust-rail seam. It is not the
@@ -38,17 +38,17 @@ Program source now lives at `programs/evidence-ledger` in this repo (copied
 2026-09-21: `src/`, `tests/`, `Cargo.toml`, `Cargo.lock`, `README.md`). No
 `target/`, no keypair. It is excluded from this workspace so its own release
 profile (`opt-level` 3) stays the one that builds. The mainnet ELF matches
-commit `43ff827`. Do not edit the wzrd-final copy in parallel.
+commit `43ff827`. Do not edit the private-monorepo copy in parallel.
 
 | Piece | Home | Why |
 |---|---|---|
 | Program source, instructions, LiteSVM tests | `programs/evidence-ledger` here | Public Solana surface. One program id. |
-| HTTP signed tree head, `log_anchor_publisher`, hourly anchor timer | `wzrd-final` | They read the intel log and the prod DB. |
-| Preflight, receipts, wash | `wzrd-final` | Decision and evidence production. Not the chain. |
+| HTTP signed tree head, `log_anchor_publisher`, hourly anchor timer | private monorepo | They read the intel log and the prod DB. |
+| Preflight, receipts, wash | private monorepo | Decision and evidence production. Not the chain. |
 | Listen settlement, `SETTLEMENT_JOBS_ENABLED`, AO oracle key | neither | Do not flip that fleet to feed this ledger. |
 
 This repo is the source of truth for the program. The mainnet binary matches
-`43ff827`. Do not keep a second edited copy in wzrd-final.
+`43ff827`. Do not keep a second edited copy in the private monorepo.
 
 ## Instructions that exist
 
@@ -110,10 +110,8 @@ Leaf digest:
 
 Same on-chain shape as the USDC leaf: four fields, one 32-byte digest, inclusion
 against a published root. Fixture and LiteSVM coverage live under
-`programs/evidence-ledger`. The dry-run publisher is on wzrd-final worktree
-branch `grok/stripe-spt-leaf-dry-run`
-(`packages/twzrd-agent-intel/src/twzrd_agent_intel/stripe_spt_leaf_dry_run.py`).
-It never waits on an external refuse.
+`programs/evidence-ledger`. The dry-run publisher lives in the private monorepo
+and is not published here. It never waits on an external refuse.
 
 ## Reader paid-fetch leaf (`reader.fetch.v1`)
 
@@ -142,9 +140,9 @@ Done 2026-09-21. Program source is in-tree at `programs/evidence-ledger` (commit
 1. Source is in `programs/evidence-ledger`. No `target/`, no keypair.
 2. Excluded from the workspace. Not wired to `GnGz…` or `BdSv…`.
 3. `cargo test --release` from that crate is the check that the copy builds.
-4. The same program id is live on mainnet. The wzrd-final publisher was documented against devnet; this note does not retarget it.
+4. The same program id is live on mainnet. The private-monorepo publisher was documented against devnet; this note does not retarget it.
 5. Further commits only when asked. The 2026-09-21 cut did not deploy. Mainnet was already live.
 
-`security.txt` inside the program still names the wzrd-final source URL. That
+`security.txt` inside the program still names a private source URL. That
 string is a fixed 367-byte section. Changing it changes the binary, so it stays
 until a named source-string bump.
